@@ -1,0 +1,35 @@
+services:
+  zookeeper_ifglife:
+    image: confluentinc/cp-zookeeper:7.3.0
+    container_name: zookeeper_ifglife
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+
+  kafka_ifglife:
+    image: confluentinc/cp-kafka:7.3.0
+    container_name: kafka_ifglife
+    depends_on:
+      - zookeeper_ifglife
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper_ifglife:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+#  mysql_ifglife:
+#    image: mysql:8.0
+#    container_name: mysql_ifglife
+#    ports:
+#      - "3306:3306"
+#    environment:
+#      MYSQL_ROOT_PASSWORD: root
+#      MYSQL_DATABASE: ifg_demo
+#      MYSQL_USER: root
+#      MYSQL_PASSWORD: Admin123
+#    healthcheck:
+#      test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
+#      timeout: 20s
+#      retries: 10
